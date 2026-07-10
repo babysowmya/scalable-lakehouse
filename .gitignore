@@ -1,0 +1,37 @@
+# Data lake contents (generated/downloaded, not source-controlled)
+data/raw/*
+data/bronze/*
+data/silver/*
+data/gold/*
+!data/raw/.gitkeep
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Spark / Delta / Ivy
+*.crc
+_SUCCESS
+.ivy2/
+spark-warehouse/
+metastore_db/
+
+# Docker
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Misc leftovers from setup
+-p

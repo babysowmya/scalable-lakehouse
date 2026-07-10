@@ -1,0 +1,25 @@
+services:
+  spark-master:
+    build: .
+    container_name: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master
+    volumes:
+      - ./data:/opt/spark/data
+      - ./src:/opt/spark/src
+      - ./tests:/opt/spark/tests
+    ports:
+      - "9090:8080"
+      - "7078:7077"
+    tty: true
+
+  spark-worker:
+    build: .
+    container_name: spark-worker
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    volumes:
+      - ./data:/opt/spark/data
+      - ./src:/opt/spark/src
+      - ./tests:/opt/spark/tests
+    depends_on:
+      - spark-master
+    tty: true
